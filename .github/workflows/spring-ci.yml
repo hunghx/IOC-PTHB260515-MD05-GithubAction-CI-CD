@@ -22,4 +22,6 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: "Build và test ứng dụng Spring Boot"
-        run: ./gradlew build test
+        run: |
+            chmod +x ./gradlew
+            ./gradlew build test
