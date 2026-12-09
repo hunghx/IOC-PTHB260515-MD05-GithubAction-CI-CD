@@ -25,3 +25,11 @@ jobs:
         run: |
             chmod +x ./gradlew
             ./gradlew build --info
+      - name: "Upload artifact"
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spring-boot-app
+          path: |
+            build/reports/tests/test
+            build/test-results/test
